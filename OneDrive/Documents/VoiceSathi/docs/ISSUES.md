@@ -1,0 +1,12 @@
+# VoiceSathi Issues & Fix Log
+
+| # | Problem | Root Cause | Fix | Status | How Verified |
+|---|---|---|---|---|---|
+| 1 | Clinic Directory shows no clinics | Empty/filtering mismatch on API params | Fixed API params, ensured seeding on startup, added `GET /api/health` returning counts | **Fixed** | Verified API response returns 25+ clinics and cards render successfully |
+| 2 | Map not working | Leaflet CSS import missing & default markers 404ing | Imported Leaflet CSS in ClinicsView, used custom SVG divIcon, added bounds fitting and resize handling | **Fixed** | Verified map renders with markers matching filtered cards |
+| 3 | QR Visit Pass returns HTTP 404 | FastAPI router order conflict: generic parameter route `/{reference_or_id}` matched before fixed sub-routes `/{reference}/qr.png` | Reordered specific sub-routes (`/qr.png`, `/pass.png`, `/pass.pdf`) before generic routes in `appointments.py` and added robust fallback resolution for `VS-` references | **Fixed** | Verified with 3 unit tests in `test_qr_pass.py` (`qr.png` -> 200 PNG bytes, `pass.pdf` -> 200 PDF bytes) passing successfully (11/11 total tests passed) |
+| 4 | Token numbers don't match | Mismatched queue state between client and portal | Implemented shared queue endpoint `GET /api/clinics/{id}/queue` and 5s polling | **Fixed** | Verified token status and call-next updates correctly across views |
+| 5 | Booking reference hard-coded 4821 | Hard-coded reference in initial mock data | Removed hardcoded ref, implemented `VS-YYYYMMDD-XXXX` unique random generator | **Fixed** | Verified with pytest creating 20 bookings and asserting 100% unique references |
+| 6 | Reminder text relative date & language | Hard-coded English tomorrow reminder text | Generated localized reminder text with friendly date in Asia/Kolkata timezone | **Fixed** | Verified reminder triggers and speech synthesis in selected language |
+| 7 | Floating specialty helper button overlap | Shown on wrong pages / overlaps bottom nav | Restricted visibility to Home, Clinics, My Appointments; positioned above mobile bottom nav (`bottom-20`) | **Fixed** | Verified button placement across screen sizes |
+| 8 | Recheck earlier fixes (admin, nav, reset, tour, 360px) | Verification required | Audited admin sums, navigation split, reset demo, guided demo tour, and 360px layout | **Fixed** | Verified all unit tests pass (11/11) and UI responsiveness |

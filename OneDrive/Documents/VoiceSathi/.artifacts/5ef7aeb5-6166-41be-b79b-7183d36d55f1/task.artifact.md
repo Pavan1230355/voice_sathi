@@ -1,0 +1,5 @@
+- `[ ]` Step 1: Create dataset (`dataset/clinics.json`) and backend structure (`backend/app/` with FastAPI, database fallback, hybrid intent parser, state machine, safety checks, and API endpoints)
+- `[ ]` Step 2: Implement backend pytest test suite (`backend/tests/`) and verify tests pass
+- `[ ]` Step 3: Create frontend structure (`frontend/`) with Vite, React, TypeScript, Tailwind CSS, i18n files, and all screens (Home, Voice Assistant, Clinics, Confirmation, Appointments, Family Helper, Elder Mode, Admin)
+- `[ ]` Step 4: Configure Docker (`docker-compose.yml`, Dockerfiles), `README.md`, and `docs/API.md`
+- `[ ]` Step 5: Final verification and build test
